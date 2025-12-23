@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #00D9FF; /* cyan-400 */
+    --color-primary-foreground: #000814; /* gray-950 */
+    --color-secondary: #0A0E27; /* blue-950 */
+    --color-secondary-foreground: #E0E6ED; /* gray-200 */
+    --color-accent: #FF0080; /* pink-600 */
+    --color-accent-foreground: #FFFFFF; /* white */
+    --color-background: #000814; /* gray-950 */
+    --color-foreground: #E0E6ED; /* gray-200 */
+    --color-card: #1A1F3A; /* blue-900 */
+    --color-card-foreground: #E0E6ED; /* gray-200 */
+    --color-popover: #1A1F3A; /* blue-900 */
+    --color-popover-foreground: #E0E6ED; /* gray-200 */
+    --color-muted: #1A1F3A; /* blue-900 */
+    --color-muted-foreground: #8892B0; /* gray-400 */
+    --color-border: #00D9FF; /* cyan-400 */
+    --color-input: #1A1F3A; /* blue-900 */
+    --color-ring: #00D9FF; /* cyan-400 */
+    --color-destructive: #FF4757; /* red-500 */
+    --color-destructive-foreground: #FFFFFF; /* white */
+    --color-success: #00FF88; /* green-400 */
+    --color-success-foreground: #000814; /* gray-950 */
+    --color-warning: #FFB800; /* amber-500 */
+    --color-warning-foreground: #000814; /* gray-950 */
+    --color-error: #FF4757; /* red-500 */
+    --color-error-foreground: #FFFFFF; /* white */
+  }
+
+  .dark {
+    --color-background: #000000; /* black */
+    --color-foreground: #E0E6ED; /* gray-200 */
+    --color-card: #0A0A0A; /* gray-950 */
+    --color-card-foreground: #E0E6ED; /* gray-200 */
+    --color-popover: #0A0A0A; /* gray-950 */
+    --color-popover-foreground: #E0E6ED; /* gray-200 */
+    --color-muted: #1A1F3A; /* blue-900 */
+    --color-muted-foreground: #8892B0; /* gray-400 */
+    --color-border: #00D9FF; /* cyan-400 */
+    --color-input: #0A0A0A; /* gray-950 */
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+.header  {
+    @apply fixed top-0 left-0 right-0 z-40 backdrop-blur-md border-b;
+  }
+
+  .header-container {
+    @apply flex items-center justify-between h-16 px-6;
+  }
+
+  .header-logo {
+    @apply flex items-center gap-3;
+  }
+.header-logo-icon  {
+    @apply w-10 h-10 rounded-lg flex items-center justify-center;
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+  }
+
+  .header-logo-text {
+    @apply text-xl font-bold text-foreground;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .header-nav {
+    @apply hidden lg:flex items-center gap-1;
+  }
+
+  .header-nav-link {
+    @apply px-4 py-2 rounded-lg text-sm font-medium text-muted-foreground transition-all duration-300;
+    font-family: 'Inter', sans-serif;
+  }
+.header-nav-link:hover  {
+    @apply text-foreground;
+  }
+.header-nav-link.active  {
+    @apply text-primary;
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.1);
+  }
+
+  .header-actions {
+    @apply flex items-center gap-3;
+  }
+.header-mobile-toggle  {
+    @apply lg:hidden p-2 rounded-lg text-foreground transition-colors;
+  }
+.mobile-menu  {
+    @apply fixed inset-0 z-50 backdrop-blur-lg lg:hidden;
+    animation: slideIn 300ms ease-out;
+  }
+.mobile-menu-header  {
+    @apply flex items-center justify-between p-6 border-b;
+  }
+.mobile-menu-close  {
+    @apply p-2 rounded-lg text-foreground transition-colors;
+  }
+
+  .mobile-menu-nav {
+    @apply flex flex-col gap-2 p-6;
+  }
+
+  .mobile-menu-link {
+    @apply px-4 py-3 rounded-lg text-base font-medium text-muted-foreground transition-all duration-300;
+    font-family: 'Inter', sans-serif;
+  }
+.mobile-menu-link:hover  {
+    @apply text-foreground;
+  }
+.mobile-menu-link.active  {
+    @apply text-primary;
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.1);
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .main-content {
+    @apply pt-16 min-h-screen;
+  }
+
+  .cta-button {
+    @apply px-6 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .cta-button-primary {
+    @apply bg-primary text-primary-foreground;
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+  }
+.cta-button-primary:hover  {
+    
+    box-shadow: 0 0 40px rgba(0, 217, 255, 0.5);
+    transform: translateY(-1px);
+  }
+.cta-button-outline  {
+    @apply border text-primary bg-transparent;
+  }
+.cta-button-outline:hover  {
+    
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+  }
+
+  .glow-effect {
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.1);
+  }
+
+  .glow-effect-strong {
+    box-shadow: 0 0 40px rgba(0, 217, 255, 0.3);
+  }
+.neon-border  {
+    @apply border;
+  }
+.neon-border:hover  {
+    
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+  }
+
+  .pulse-animation {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  }
+
+  .breathing-effect {
+    animation: breathe 2s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-headline {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-cta {
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .font-accent {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
